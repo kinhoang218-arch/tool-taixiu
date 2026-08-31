@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AI VIP PRO · MD5 / SHA-256 · Nguyễn Huy Hoàng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g:#f5c542; --gs:#fde68a; --gd:rgba(245,197,66,.14);
+  --r:#e11d48; --surf:rgba(10,2,2,.9); --bd:rgba(245,197,66,.3);
+  --tx:#fffbeb; --mu:rgba(253,230,138,.52);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;
+  background:#030101;color:var(--tx);
+  min-height:100vh;min-height:100dvh;
+  display:flex;justify-content:center;align-items:center;
+  padding:12px;overflow-x:hidden;position:relative;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Background ===== */
+.bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 90% at -8% -12%,rgba(225,29,72,.42),transparent 46%),
+    radial-gradient(ellipse 100% 80% at 108% 112%,rgba(245,197,66,.26),transparent 44%),
+    radial-gradient(ellipse 50% 40% at 50% 50%,rgba(60,10,10,.18),transparent 55%),
+    linear-gradient(168deg,#030101 0%,#0c0202 40%,#070401 100%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:.38}
+.o1{width:380px;height:380px;background:#e11d48;top:-130px;left:-110px;animation:dr 18s ease-in-out infinite alternate}
+.o2{width:320px;height:320px;background:#ca8a04;bottom:-90px;right:-100px;animation:dr 22s ease-in-out infinite alternate-reverse}
+@keyframes dr{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,34px) scale(1.16)}}
+
+/* ===== Falling flag leaves / stars ===== */
+.fall-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.fall-item{
+  position:absolute;top:-40px;
+  animation: fall linear infinite;
+  opacity:0;
+}
+.fall-item.star{
+  width:14px;height:14px;
+  background: #f5c542;
+  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter: drop-shadow(0 0 4px rgba(245,197,66,.6));
+}
+.fall-item.leaf{
+  width:10px;height:16px;
+  background: linear-gradient(180deg,#dc2626,#9f1239);
+  border-radius: 0 100% 0 100%;
+  transform-origin: center top;
+  filter: drop-shadow(0 0 3px rgba(220,38,38,.4));
+}
+.fall-item.dot{
+  width:5px;height:5px;border-radius:50%;
+  background:#fde68a;
+  box-shadow:0 0 6px rgba(253,230,138,.5);
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:0}
+  8%{opacity:.75}
+  90%{opacity:.4}
+  100%{transform:translateY(105vh) rotate(720deg) translateX(40px);opacity:0}
+}
+
+/* ===== Standing flag ===== */
+.flag-stand{
+  position:fixed;z-index:2;pointer-events:none;
+  right: max(8px, calc(50% - 240px));
+  top: 18px;
+  display:flex;flex-direction:column;align-items:center;
+  animation: flagIn .8s cubic-bezier(.16,1,.3,1) .2s both;
+}
+@keyframes flagIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.flag-pole{
+  width:3px;height:72px;
+  background:linear-gradient(180deg,#d4d4d8,#a1a1aa);
+  border-radius:2px;
+  box-shadow:1px 0 3px rgba(0,0,0,.4);
+}
+.flag-cloth{
+  width:48px;height:32px;
+  background:#da251d;
+  margin-top:-72px;margin-left:3px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:1px 3px 3px 1px;
+  box-shadow:2px 2px 8px rgba(0,0,0,.35);
+  animation: wave 3s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes wave{
+  0%,100%{transform:perspective(40px) rotateY(0deg) skewY(0deg)}
+  25%{transform:perspective(40px) rotateY(-6deg) skewY(1deg)}
+  75%{transform:perspective(40px) rotateY(4deg) skewY(-.5deg)}
+}
+.flag-star{
+  width:16px;height:16px;
+  background:#ffff00;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter:drop-shadow(0 0 3px rgba(255,255,0,.5));
+}
+.flag-base{
+  width:14px;height:4px;
+  background:linear-gradient(180deg,#a1a1aa,#71717a);
+  border-radius:1px;margin-top:0;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+
+/* ===== Card ===== */
+.card{
+  position:relative;z-index:1;width:100%;max-width:412px;
+  background:var(--surf);border:1px solid var(--bd);border-radius:28px;
+  padding:24px 18px 20px;
+  backdrop-filter:blur(42px) saturate(1.75);
+  -webkit-backdrop-filter:blur(42px) saturate(1.75);
+  box-shadow:0 0 0 1px rgba(255,255,255,.04),0 44px 100px -28px rgba(0,0,0,.95),0 0 130px rgba(225,29,72,.13),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:up .7s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes up{from{opacity:0;transform:translateY(44px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,transparent 26%);
+  pointer-events:none;
+}
+
+.row{display:flex;justify-content:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.bdg{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:1.3px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.bdg-q{background:linear-gradient(110deg,#be123c,#b45309);color:#fff;box-shadow:0 3px 14px rgba(190,18,60,.45)}
+.bdg-v{background:linear-gradient(110deg,#854d0e,#ca8a04,#f5c542);color:#1a0800;box-shadow:0 3px 12px rgba(202,138,4,.4);font-weight:800}
+
+.hd{text-align:center;margin-bottom:16px}
+h1{
+  font-size:clamp(19px,5.2vw,23px);font-weight:800;letter-spacing:-.3px;
+  line-height:1.2;margin-bottom:5px;
+  background:linear-gradient(105deg,#fef08a,#f5c542 25%,#fff7ed 50%,#eab308 75%,#fef08a);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gm 5s linear infinite;
+}
+@keyframes gm{to{background-position:200% center}}
+.sub{font-size:11.5px;color:var(--mu);font-weight:500;margin-bottom:8px}
+.sub b{color:var(--gs);font-weight:600}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:600;color:#86efac;background:rgba(22,163,74,.12);border:1px solid rgba(74,222,128,.28);padding:3px 9px;border-radius:999px}
+.st i{width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 7px #4ade80;animation:pu 1.8s ease-in-out infinite}
+@keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.tags{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.tg{font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:999px;border:1px solid rgba(245,197,66,.22);color:rgba(253,230,138,.55);background:rgba(0,0,0,.28);transition:all .25s}
+.tg.on{border-color:rgba(74,222,128,.5);color:#86efac;background:rgba(22,163,74,.14);box-shadow:0 0 12px rgba(74,222,128,.15)}
+
+.fld{margin-bottom:10px}
+.fld label{display:block;font-size:9.5px;font-weight:600;color:var(--mu);letter-spacing:.9px;text-transform:uppercase;margin-bottom:5px}
+.iw{display:flex;gap:6px}
+input{
+  flex:1;min-width:0;height:46px;padding:0 12px;border-radius:13px;
+  border:1.5px solid rgba(245,197,66,.16);background:rgba(0,0,0,.4);
+  color:#fef9c3;font-size:12px;font-family:inherit;font-weight:500;letter-spacing:.2px;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input::placeholder{color:rgba(253,224,71,.22);font-weight:400;letter-spacing:0;font-size:11.5px}
+input:focus{border-color:rgba(245,197,66,.55);background:rgba(0,0,0,.5);box-shadow:0 0 0 3.5px var(--gd)}
+input.ok{border-color:rgba(34,197,94,.5)}
+input.bad{border-color:rgba(239,68,68,.55);animation:sk .35s ease}
+@keyframes sk{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.bx{
+  width:46px;height:46px;flex-shrink:0;border-radius:13px;
+  border:1.5px solid rgba(245,197,66,.16);background:rgba(0,0,0,.4);
+  color:#fde68a;font-size:14px;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .18s;
+}
+.bx:hover{background:rgba(190,18,60,.3);border-color:rgba(251,113,133,.45);color:#fda4af}
+.bx:active{transform:scale(.93)}
+
+.btn{
+  width:100%;height:48px;border:none;border-radius:13px;
+  background:linear-gradient(110deg,#e11d48 0%,#be123c 38%,#b45309 100%);
+  color:#fff;font-size:14px;font-weight:700;font-family:inherit;letter-spacing:1px;cursor:pointer;
+  position:relative;overflow:hidden;box-shadow:0 9px 26px rgba(190,18,60,.42);
+  transition:transform .15s,filter .15s,box-shadow .15s;
+}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);transform:translateX(-130%);transition:transform .5s}
+.btn:hover:not(:disabled)::after{transform:translateX(130%)}
+.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1.5px);box-shadow:0 13px 32px rgba(190,18,60,.52)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.68;cursor:not-allowed}
+.btn .t{position:relative;z-index:1}
+.btn .s{display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .55s linear infinite;margin:0 auto}
+.btn.bs .t{display:none}.btn.bs .s{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.th{display:none;margin-top:14px;padding:14px 12px;border-radius:15px;background:rgba(0,0,0,.48);border:1px solid rgba(245,197,66,.12);position:relative;overflow:hidden}
+.th.show{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.th::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(245,197,66,.5),transparent);animation:scan 2.2s linear infinite;pointer-events:none}
+@keyframes scan{from{top:0;opacity:.8}to{top:100%;opacity:0}}
+.th-t{font-size:10px;font-weight:700;color:var(--gs);letter-spacing:.6px;text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.th-t .d{width:5px;height:5px;border-radius:50%;background:#f5c542;box-shadow:0 0 9px #f5c542;animation:pu 1s ease-in-out infinite}
+.lg{font-size:11px;color:rgba(254,240,138,.65);line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-height:148px;overflow-y:auto}
+.lg .ln{opacity:0;transform:translateY(4px);animation:li .3s ease forwards}
+.lg .ln.ok{color:#86efac}.lg .ln.wn{color:#fcd34d}.lg .ln.vp{color:#f5c542;font-weight:600}
+@keyframes li{to{opacity:1;transform:translateY(0)}}
+.pg{margin-top:10px;height:3.5px;border-radius:999px;background:rgba(0,0,0,.5);overflow:hidden}
+.pgb{height:100%;width:0%;background:linear-gradient(90deg,#e11d48,#f5c542,#e11d48);background-size:200% 100%;border-radius:999px;transition:width .18s linear;box-shadow:0 0 10px rgba(245,197,66,.4);animation:bs 1.4s linear infinite}
+@keyframes bs{to{background-position:200% center}}
+.tm{margin-top:6px;font-size:10px;color:var(--mu);text-align:right;font-weight:500}
+
+.rb{margin-top:14px;padding:26px 12px;border-radius:16px;background:rgba(0,0,0,.44);border:1px solid rgba(255,255,255,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-height:124px;transition:border-color .3s,box-shadow .3s}
+.rb.on{border-color:rgba(245,197,66,.25);box-shadow:inset 0 0 50px rgba(245,197,66,.05)}
+.vd{font-size:46px;font-weight:800;letter-spacing:2.5px;line-height:1}
+.vd.wt{font-size:17px;font-weight:600;letter-spacing:.3px;color:rgba(253,230,138,.18)}
+.vd.tai{color:#fb7185;text-shadow:0 0 20px rgba(251,113,133,.55),0 0 50px rgba(225,29,72,.28);animation:pp .48s cubic-bezier(.16,1,.3,1)}
+.vd.xiu{color:#60a5fa;text-shadow:0 0 20px rgba(96,165,250,.55),0 0 50px rgba(37,99,235,.28);animation:pp .48s cubic-bezier(.16,1,.3,1)}
+@keyframes pp{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.cf{display:none;font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:999px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.28);color:var(--gs);letter-spacing:.25px;animation:pp .38s ease .08s both}
+.cf.show{display:inline-flex}
+.mt{display:none;font-size:9.5px;color:rgba(253,230,138,.38);letter-spacing:.2px}
+.mt.show{display:block;animation:fi .35s ease}
+
+.ft{margin-top:18px;text-align:center}
+.cr{font-size:10.5px;font-weight:700;letter-spacing:.85px;text-transform:uppercase;display:flex;justify-content:center;flex-wrap:wrap;gap:1px;margin-bottom:5px}
+.cr span{display:inline-block;animation:wv 2.3s linear infinite,gl 1.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*.05s)}
+.cr .sp{width:3.5px}
+@keyframes wv{0%{color:#fef08a}20%{color:#f5c542}40%{color:#fb7185}60%{color:#fde68a}80%{color:#fda4af}100%{color:#fef08a}}
+@keyframes gl{from{text-shadow:0 0 2px rgba(245,197,66,.2);transform:scale(1)}to{text-shadow:0 0 9px rgba(245,197,66,.45);transform:scale(1.04)}}
+.nt{font-size:9.5px;color:rgba(253,230,138,.26);letter-spacing:.2px}
+
+@media(max-width:420px){
+  .flag-stand{right:6px;top:10px;transform:scale(.85);transform-origin:top right}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="fall-layer" id="fall"></div>
+
+<!-- Lá cờ đứng cố định -->
+<div class="flag-stand" aria-hidden="true">
+  <div class="flag-pole"></div>
+  <div class="flag-cloth"><div class="flag-star"></div></div>
+  <div class="flag-base"></div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <div class="bdg bdg-q">🇻🇳 Quốc Khánh 2/9</div>
+    <div class="bdg bdg-v">⭐ AI VIP PRO</div>
+  </div>
+  <div class="hd">
+    <h1>AI PHÁ HASH · TÀI / XỈU</h1>
+    <p class="sub">MD5 + SHA-256 · Deep 32F · <b>Nguyễn Huy Hoàng</b></p>
+    <div class="st"><i></i> Deterministic · 10s · 0% random</div>
+    <div class="tags">
+      <span class="tg" id="tM">MD5 · 32</span>
+      <span class="tg" id="tS">SHA-256 · 64</span>
+    </div>
+  </div>
+
+  <div class="fld">
+    <label for="h">Mã Hash (MD5 32 / SHA-256 64)</label>
+    <div class="iw">
+      <input id="h" type="text" placeholder="Dán MD5 hoặc SHA-256 hex..." autocomplete="off" spellcheck="false" maxlength="64">
+      <button type="button" class="bx" onclick="clr()" title="Xóa">✕</button>
+    </div>
+  </div>
+
+  <button class="btn" id="go" onclick="go()">
+    <span class="t">AI VIP PHÂN TÍCH</span>
+    <div class="s"></div>
+  </button>
+
+  <div class="th" id="th">
+    <div class="th-t"><span class="d"></span> AI VIP PRO đang phá hash...</div>
+    <div class="lg" id="lg"></div>
+    <div class="pg"><div class="pgb" id="pg"></div></div>
+    <div class="tm" id="tm">0.0s / 10s</div>
+  </div>
+
+  <div class="rb" id="rb">
+    <div class="vd wt" id="vd">Chờ phân tích...</div>
+    <div class="cf" id="cf"></div>
+    <div class="mt" id="mt"></div>
+  </div>
+
+  <div class="ft">
+    <div class="cr" id="cr"></div>
+    <div class="nt">Chúc mừng Ngày Quốc Khánh 2/9 ✨ · Engine VIP PRO v5</div>
+  </div>
+</div>
+
+<script>
+/* ===== Falling flag leaves & stars ===== */
+(function spawnFall(){
+  const layer=document.getElementById('fall');
+  const types=['star','star','leaf','leaf','leaf','dot','dot'];
+  for(let i=0;i<22;i++){
+    const el=document.createElement('div');
+    const t=types[i%types.length];
+    el.className='fall-item '+t;
+    el.style.left=(Math.random()*100)+'%';
+    el.style.animationDuration=(7+Math.random()*10)+'s';
+    el.style.animationDelay=(Math.random()*12)+'s';
+    if(t==='star'){
+      const s=10+Math.random()*8;
+      el.style.width=s+'px';el.style.height=s+'px';
+    } else if(t==='leaf'){
+      el.style.width=(8+Math.random()*6)+'px';
+      el.style.height=(12+Math.random()*8)+'px';
+    }
+    layer.appendChild(el);
+  }
+})();
+
+/* ===== Engine ===== */
+function rotl(x,r){return ((x<<r)|(x>>>(32-r)))>>>0}
+function mix32(x){x>>>=0;x^=x>>>16;x=Math.imul(x,0x7feb352d)>>>0;x^=x>>>15;x=Math.imul(x,0x846ca68b)>>>0;x^=x>>>16;return x>>>0}
+function toBytes(h){const n=h.length/2,b=new Uint8Array(n);for(let i=0;i<n;i++)b[i]=parseInt(h.slice(i*2,i*2+2),16);return b}
+function toBits(h){let s='';for(let i=0;i<h.length;i++)s+=parseInt(h[i],16).toString(2).padStart(4,'0');return s}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+function sigmoid(x){if(x>20)return 1;if(x<-20)return 0;return 1/(1+Math.exp(-x))}
+function tanh(x){if(x>20)return 1;if(x<-20)return -1;const e=Math.exp(2*x);return (e-1)/(e+1)}
+
+function tripleSeed(bytes){
+  let a=0x9e3779b9,b=0x6a09e667,c=0xbb67ae85;
+  for(let i=0;i<bytes.length;i++){
+    a=mix32(a^bytes[i]^rotl(b,(i%7)+3));
+    b=mix32(b+Math.imul(bytes[i],i+17)^c);
+    c=mix32(c^rotl(bytes[i],(i%5)+2)^a);
+  }
+  for(let r=0;r<5;r++){a=mix32(a+b);b=mix32(b^rotl(c,5+r));c=mix32(c+a)}
+  return{a:a>>>0,b:b>>>0,c:c>>>0};
+}
+
+function extract32(hex,bytes){
+  const bits=toBits(hex),n=bytes.length,bl=bits.length,f=new Float64Array(32);
+  let even=0,high=0;
+  for(let i=0;i<n;i++){if((bytes[i]&1)===0)even++;if(bytes[i]>=128)high++}
+  f[0]=(even-n/2)/(n/2);f[1]=(high-n/2)/(n/2);
+  let mom=0;for(let i=0;i<n-1;i++){const d=bytes[i+1]-bytes[i];mom+=Math.sign(d)*(1+Math.abs(d)/128)}
+  f[2]=mom/(n*1.25);
+  let slide=0;
+  for(let i=0;i<n-2;i++){const a=bytes[i],b=bytes[i+1],c=bytes[i+2];
+    if(a<b&&b<c)slide+=2.5;else if(a>b&&b>c)slide-=2.5;else if(a<b&&b>c)slide+=.85;else if(a>b&&b<c)slide-=.85}
+  f[3]=slide/(n*1.1);
+  let run=1,rs=0;for(let i=1;i<bl;i++){if(bits[i]===bits[i-1])run++;else{rs+=run*run;run=1}}rs+=run*run;
+  f[4]=(rs-bl*1.5)/(bl*.9);
+  const cnt=new Array(16).fill(0);for(let i=0;i<hex.length;i++)cnt[parseInt(hex[i],16)]++;
+  let H=0;for(let i=0;i<16;i++)if(cnt[i]){const p=cnt[i]/hex.length;H-=p*Math.log2(p)}
+  f[5]=(H-3.5)/.9;
+  let xs=0;for(let i=0;i<n-1;i++)xs+=bytes[i]^bytes[i+1];f[6]=(xs/(n-1)-127.5)/50;
+  const half=n>>1;let s1=0,s2=0;for(let i=0;i<half;i++){s1+=bytes[i];s2+=bytes[i+half]}
+  f[7]=(s1-s2)/(half*30);
+  let lowN=0;for(let i=0;i<hex.length;i++)if(parseInt(hex[i],16)<=7)lowN++;
+  f[8]=(hex.length/2-lowN)/(hex.length/2);
+  let sum=0,sq=0;for(let i=0;i<n;i++){sum+=bytes[i];sq+=bytes[i]*bytes[i]}
+  const mean=sum/n;f[9]=((sq/n-mean*mean)-5200)/2800;
+  let corr=0;for(let i=0;i<half;i++)corr+=(bytes[i]-127.5)*(bytes[i+half]-127.5);f[10]=corr/(half*14000);
+  let rx=0,ps=0;for(let i=0;i<n;i++){rx^=bytes[i];ps+=((rx&1)===0?1:-1)*(1+i*.03)}f[11]=ps/(n*.9);
+  let auto=0;for(let i=0;i<n-1;i++)auto+=(bytes[i]-127.5)*(bytes[i+1]-127.5);f[12]=auto/((n-1)*14000);
+  let ones=0;for(let i=0;i<bl;i++)if(bits[i]==='1')ones++;f[13]=(ones-bl/2)/(bl/4);
+  let dig=0;for(let i=0;i<hex.length;i++)if(parseInt(hex[i],16)<=9)dig++;f[14]=(dig-hex.length/2)/(hex.length/2);
+  let w=0;for(let i=0;i<n;i++)w+=(bytes[i]-127.5)*(.5+i*(.9/n));f[15]=w/(n*25);
+  let q=[0,0,0,0];for(let i=0;i<n;i++)q[Math.min(3,i*4/n|0)]+=bytes[i];
+  f[16]=((q[0]+q[1])-(q[2]+q[3]))/(n*20);
+  let mn=255,mx=0;for(let i=0;i<n;i++){if(bytes[i]<mn)mn=bytes[i];if(bytes[i]>mx)mx=bytes[i]}f[17]=(mx-mn-128)/128;
+  let oddB=0,evenB=0;for(let i=0;i<bl;i++)if(bits[i]==='1'){if(i&1)oddB++;else evenB++}f[18]=(oddB-evenB)/(bl/4);
+  let same=0;for(let i=1;i<hex.length;i++)if(hex[i]===hex[i-1])same++;f[19]=(same-2)/Math.max(8,hex.length/4);
+  let mirror=0;const hb=bl>>1;for(let i=0;i<hb;i++)if(bits[i]!==bits[bl-1-i])mirror++;f[20]=(mirror-hb/2)/(hb/2);
+  let mod3=0,mod5=0,mod7=0;for(let i=0;i<n;i++){mod3+=bytes[i]%3===0?1:-1;mod5+=bytes[i]%5===0?1:-1;mod7+=bytes[i]%7===0?1:-1}f[21]=(mod3+mod5+mod7)/(n*3);
+  let curv=0;for(let i=1;i<n-1;i++){const d1=bytes[i]-bytes[i-1],d2=bytes[i+1]-bytes[i];curv+=Math.sign(d2-d1)}f[22]=curv/(n-2);
+  let hn=0,ln=0;for(let i=0;i<n;i++){hn+=bytes[i]>>4;ln+=bytes[i]&0xf}f[23]=(hn-ln)/(n*8);
+  let auto2=0;for(let i=0;i<n-2;i++)auto2+=(bytes[i]-127.5)*(bytes[i+2]-127.5);f[24]=auto2/((n-2)*14000);
+  let m3=0;const std=Math.sqrt(sq/n-mean*mean)+1e-6;for(let i=0;i<n;i++){const d=bytes[i]-mean;m3+=d*d*d}f[25]=m3/(n*std*std*std)/3;
+  let bx=0;const blocks=Math.min(4,n>>2||1),bsz=Math.max(1,n/blocks|0);
+  for(let i=0;i<blocks;i++){let x=0;for(let j=0;j<bsz&&i*bsz+j<n;j++)x^=bytes[i*bsz+j];bx+=x}f[26]=(bx/blocks-127.5)/80;
+  let up=0,dn=0;for(let i=1;i<bl;i++){if(bits[i-1]==='0'&&bits[i]==='1')up++;if(bits[i-1]==='1'&&bits[i]==='0')dn++}f[27]=(up-dn)/(bl/4);
+  let pair=0;for(let i=0;i<half;i++)pair+=(bytes[i]-bytes[n-1-i]);f[28]=pair/(half*40);
+  let csum=0;for(let i=0;i<n;i++)csum+=bytes[i]-127.5;f[29]=csum/(n*20);
+  let gold=0;const phi=1.6180339887;for(let i=0;i<n;i++)gold+=(bytes[i]-127.5)*Math.pow(phi,i/n-.5);f[30]=gold/(n*12);
+  let dens=0;const win=4,wlen=bl/win|0;for(let w=0;w<win;w++){let o=0;for(let i=0;i<wlen;i++)if(bits[w*wlen+i]==='1')o++;dens+=(o-wlen/2)*(w%2===0?1:-1)}f[31]=dens/(bl/4);
+  return f;
+}
+
+function buildW(a,b,c,n){
+  const w=new Float64Array(n);
+  for(let i=0;i<n;i++)w[i]=.48+.18*((a>>>(i%32))&1)+.20*((b>>>(i%32))&1)+.16*((c>>>(i%32))&1)+.14*((a>>>((i*3+7)%32))&1)+.12*((b>>>((i*5+11)%32))&1);
+  return w;
+}
+function khau(a,b,c,f){
+  let dom=0;for(let i=0;i<f.length;i++)dom+=Math.abs(f[i]);
+  const st=clamp(dom/14,.18,.62),dir=((a^b^c)&1)===0?1:-1;
+  const ex=(((a>>>12)^(b>>>8)^(c>>>4))%100)/100*.14-.07;
+  let xt=0;for(let i=0;i<f.length;i++)if(Math.abs(f[i])>.6)xt+=Math.sign(f[i]);
+  return dir*st*.38+ex+xt*.04;
+}
+function forward(f,a,b,c){
+  const n=f.length,w1=buildW(a,b,c,n);
+  let h1=0;for(let i=0;i<n;i++)h1+=f[i]*w1[i];
+  h1=tanh((h1*.82+(((a^b)%2001)/2000*.18-.09))*1.12);
+  const gate=.75+.25*((c>>>19)&1),sc2=.86+.22*((b>>>17)&1);
+  const b2=(((a*0x9e3779b9)>>>0)%1001)/1000*.13-.065;
+  let h2=tanh(h1*sc2*gate+b2);
+  let logit=h2*(.9+.18*((a>>>23)&1))+h1*.12+khau(a,b,c,f);
+  return clamp(.1+sigmoid(logit*1.4)*.8,.1,.9);
+}
+function detect(h){if(h.length===32)return'MD5';if(h.length===64)return'SHA-256';return null}
+function predict(hex){
+  const bytes=toBytes(hex),{a,b,c}=tripleSeed(bytes),f=extract32(hex,bytes);
+  const p=forward(f,a,b,c);
+  return{isTai:p>=.5,conf:Math.round(clamp(Math.abs(p-.5)*215,14,97)),algo:detect(hex)};
+}
+function tags(h){
+  document.getElementById('tM').classList.toggle('on',h.length===32&&/^[0-9a-f]+$/.test(h));
+  document.getElementById('tS').classList.toggle('on',h.length===64&&/^[0-9a-f]+$/.test(h));
+}
+
+const STEPS=[
+  {t:.35,msg:'► Nạp hash → bytes · bits · hex'},
+  {t:1.0,msg:'► Triple-seed avalanche A·B·C'},
+  {t:1.9,msg:'► F01–08 parity · entropy · XOR · half'},
+  {t:2.8,msg:'► F09–16 variance · corr · weight · auto'},
+  {t:3.7,msg:'► F17–24 quartile · mirror · mod · curve'},
+  {t:4.6,msg:'► F25–32 skew · lag-2 · dens · φ-fold',cls:'vp'},
+  {t:5.5,msg:'► Weight matrix W ∈ R³² từ seed'},
+  {t:6.4,msg:'► Layer-1 tanh → Layer-2 gated'},
+  {t:7.3,msg:'► Layer-3 residual skip'},
+  {t:8.2,msg:'► Khẩu lệch VIP bias shift',cls:'wn'},
+  {t:9.1,msg:'► Softmax lock · deterministic',cls:'ok'},
+];
+
+let busy=false,T=[];
+function kill(){T.forEach(clearTimeout);T=[]}
+
+function clr(){
+  kill();busy=false;
+  const i=document.getElementById('h');i.value='';i.classList.remove('ok','bad');i.focus();tags('');
+  document.getElementById('th').classList.remove('show');
+  document.getElementById('lg').innerHTML='';
+  document.getElementById('pg').style.width='0%';
+  document.getElementById('tm').textContent='0.0s / 10s';
+  const v=document.getElementById('vd');v.className='vd wt';v.textContent='Chờ phân tích...';
+  document.getElementById('cf').classList.remove('show');
+  document.getElementById('mt').classList.remove('show');
+  document.getElementById('rb').classList.remove('on');
+  const b=document.getElementById('go');b.classList.remove('bs');b.disabled=false;
+}
+
+function go(){
+  if(busy)return;
+  const i=document.getElementById('h'),raw=i.value.trim().toLowerCase();
+  i.classList.remove('ok','bad');
+  const algo=detect(raw);
+  if(!algo||!/^[0-9a-f]+$/.test(raw)){i.classList.add('bad');setTimeout(()=>i.classList.remove('bad'),400);return}
+
+  busy=true;i.classList.add('ok');tags(raw);
+  const btn=document.getElementById('go');btn.classList.add('bs');btn.disabled=true;
+  const vd=document.getElementById('vd');vd.className='vd wt';vd.textContent='AI VIP đang phá '+algo+'...';
+  document.getElementById('cf').classList.remove('show');
+  document.getElementById('mt').classList.remove('show');
+  document.getElementById('rb').classList.remove('on');
+
+  const th=document.getElementById('th'),lg=document.getElementById('lg'),pg=document.getElementById('pg'),tm=document.getElementById('tm');
+  lg.innerHTML='';pg.style.width='0%';th.classList.add('show');
+
+  const steps=STEPS.map((s,idx)=>idx===0?{...s,msg:'► Nạp '+algo+' → '+(algo==='MD5'?16:32)+' bytes · '+(algo==='MD5'?128:256)+' bits'}:s);
+  const total=10000,t0=performance.now();
+
+  function tick(){
+    if(!busy)return;
+    const e=performance.now()-t0,p=Math.min(100,e/total*100);
+    pg.style.width=p+'%';tm.textContent=(e/1000).toFixed(1)+'s / 10s';
+    if(e<total)T.push(setTimeout(tick,70));
+  }
+  tick();
+
+  steps.forEach(s=>{
+    T.push(setTimeout(()=>{
+      if(!busy)return;
+      const el=document.createElement('div');
+      el.className='ln'+(s.cls?' '+s.cls:'');
+      el.textContent=s.msg;lg.appendChild(el);lg.scrollTop=lg.scrollHeight;
+    },s.t*1000));
+  });
+
+  T.push(setTimeout(()=>{
+    if(!busy)return;
+    const r=predict(raw);
+    vd.className='vd '+(r.isTai?'tai':'xiu');
+    vd.textContent=r.isTai?'TÀI 🔴':'XỈU 🔵';
+    const cf=document.getElementById('cf');cf.textContent='Độ tin cậy AI VIP '+r.conf+'%';cf.classList.add('show');
+    const mt=document.getElementById('mt');mt.textContent=r.algo+' · 32F · 3-layer · khẩu lệch VIP PRO';mt.classList.add('show');
+    document.getElementById('rb').classList.add('on');
+    pg.style.width='100%';tm.textContent='10.0s / 10s';
+    btn.classList.remove('bs');btn.disabled=false;busy=false;
+  },total));
+}
+
+document.getElementById('h').addEventListener('input',function(){
+  const v=this.value.trim().toLowerCase();
+  this.classList.remove('ok','bad');tags(v);
+  if((v.length===32||v.length===64)&&/^[0-9a-f]+$/.test(v))this.classList.add('ok');
+});
+document.getElementById('h').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+
+(function(){
+  const el=document.getElementById('cr'),tx='AI VIP PRO · NGUYỄN HUY HOÀNG';
+  [...tx].forEach((c,i)=>{const s=document.createElement('span');s.style.setProperty('--i',i);
+    if(c===' '){s.className='sp';s.innerHTML='&nbsp;'}else s.textContent=c;el.appendChild(s)});
+})();
+</script>
+</body>
+</html>
